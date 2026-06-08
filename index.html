@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Backend Engineer Transition Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <div class="logo-text">
+            <span class="logo-title">Backend Roadmap</span>
+            <span class="logo-sub">Transition Tracker</span>
+          </div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#roadmap" class="nav-item" data-section="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span>Learning Roadmap</span>
+        </a>
+        <a href="#hands-on" class="nav-item" data-section="hands-on">
+          <span class="nav-icon">🛠️</span>
+          <span>Hands-On</span>
+        </a>
+        <a href="#projects" class="nav-item" data-section="projects">
+          <span class="nav-icon">🚀</span>
+          <span>Projects</span>
+        </a>
+        <a href="#interview" class="nav-item" data-section="interview">
+          <span class="nav-icon">🎯</span>
+          <span>Interview Prep</span>
+        </a>
+        <a href="#monthly" class="nav-item" data-section="monthly">
+          <span class="nav-icon">📅</span>
+          <span>Monthly Plan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-mini">
+          <span>Backend Readiness</span>
+          <strong id="sidebarReadiness">0%</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="Search topics, phases, concepts..." autocomplete="off">
+          <kbd class="search-hint">/</kbd>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="exportBtn" title="Export progress">Export</button>
+          <button class="btn btn-ghost" id="resetBtn" title="Reset all progress">Reset</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+          <div class="page-header">
+            <h1>Backend Engineer Transition Roadmap</h1>
+            <p class="subtitle">From Automation Engineer to Backend Engineer</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card glass">
+              <div class="stat-label">Overall Completion</div>
+              <div class="stat-value" id="overallCompletion">0%</div>
+              <div class="progress-bar"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-label">Topics Completed</div>
+              <div class="stat-value" id="topicsCompleted">0</div>
+              <div class="stat-meta">of <span id="totalTopics">0</span> total</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-label">Topics Remaining</div>
+              <div class="stat-value accent-orange" id="topicsRemaining">0</div>
+              <div class="stat-meta">keep going</div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-label">Interview Readiness</div>
+              <div class="stat-value accent-green" id="interviewScore">0%</div>
+              <div class="progress-bar"><div class="progress-fill green" id="interviewBar" style="width:0%"></div></div>
+            </div>
+            <div class="stat-card glass wide">
+              <div class="stat-label">Estimated Backend Readiness</div>
+              <div class="readiness-row">
+                <div class="stat-value accent-blue" id="backendReadiness">0%</div>
+                <span class="readiness-badge" id="readinessBadge">Getting Started</span>
+              </div>
+              <div class="progress-bar large"><div class="progress-fill blue" id="backendBar" style="width:0%"></div></div>
+              <p class="stat-desc">Weighted score based on learning, hands-on practice, and interview-ready topics across all phases.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card glass">
+              <h2>Phase Progress</h2>
+              <div id="phaseProgressList" class="phase-progress-list"></div>
+            </div>
+            <div class="card glass">
+              <h2>Current Focus</h2>
+              <div id="currentFocus" class="focus-list"></div>
+            </div>
+            <div class="card glass">
+              <h2>Recently Updated</h2>
+              <div id="recentActivity" class="activity-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROADMAP -->
+        <section id="roadmap" class="section">
+          <div class="page-header">
+            <h1>Learning Roadmap</h1>
+            <p class="subtitle">9 phases · Core Java to Kubernetes</p>
+          </div>
+          <div class="filter-bar">
+            <select id="phaseFilter">
+              <option value="all">All Phases</option>
+            </select>
+            <select id="statusFilter">
+              <option value="all">All Statuses</option>
+              <option value="not-started">Not Started</option>
+              <option value="learning">Learning</option>
+              <option value="practicing">Practicing</option>
+              <option value="interview-ready">Interview Ready</option>
+            </select>
+          </div>
+          <div id="roadmapContainer" class="roadmap-container"></div>
+        </section>
+
+        <!-- HANDS-ON -->
+        <section id="hands-on" class="section">
+          <div class="page-header">
+            <h1>Hands-On Requirements</h1>
+            <p class="subtitle">Build projects to cement theory into real skills</p>
+          </div>
+          <div class="hands-on-grid">
+            <div class="card glass">
+              <h2>🔥 Mandatory Hands-On</h2>
+              <p class="card-desc">These areas require practical implementation — not just reading.</p>
+              <div id="mandatoryHandsOn" class="checklist"></div>
+            </div>
+            <div class="card glass">
+              <h2>📚 Theory Focus</h2>
+              <p class="card-desc">Conceptual understanding is sufficient before deeper lab work.</p>
+              <div id="theoryFocus" class="checklist"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+          <div class="page-header">
+            <h1>Project Roadmap</h1>
+            <p class="subtitle">Two capstone projects to prove backend competency</p>
+          </div>
+          <div id="projectsContainer" class="projects-grid"></div>
+        </section>
+
+        <!-- INTERVIEW -->
+        <section id="interview" class="section">
+          <div class="page-header">
+            <h1>Interview Preparation</h1>
+            <p class="subtitle">Track status, notes, and readiness for every topic</p>
+          </div>
+          <div class="interview-stats" id="interviewStats"></div>
+          <div id="interviewContainer" class="interview-container"></div>
+        </section>
+
+        <!-- MONTHLY -->
+        <section id="monthly" class="section">
+          <div class="page-header">
+            <h1>Monthly Roadmap</h1>
+            <p class="subtitle">4-month sprint to interview-ready backend engineer</p>
+          </div>
+          <div id="monthlyContainer" class="monthly-timeline"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
